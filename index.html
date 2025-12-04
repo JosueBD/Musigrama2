@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musigrama</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .game-container { display: flex; justify-content: center; }
+        .puzzle-grid { display: grid; grid-template-columns: repeat(17, 30px); gap: 1px; }
+        .row { display: contents; }
+        .cell { width: 30px; height: 30px; border: 1px solid black; position: relative; }
+        .cell.inactive { background-color: black; }
+        .cell input { width: 100%; height: 100%; text-align: center; font-size: 20px; border: none; text-transform: uppercase; }
+        .number { position: absolute; top: 0; left: 0; font-size: 10px; }
+        .clues { margin-left: 50px; }
+        .h { display: none; }
+        button { margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Musigrama</h1>
+    <div class="game-container">
+        <div class="puzzle-grid">
+            <!-- Row 1 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                    <span class="number">1</span>
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 2 -->
+            <div class="row">
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 3 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 4 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                    <span class="number">2</span>
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 5 -->
+            <div class="cell">
+                <input type="text" maxlength="1">
+                <span class="number">3</span>
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <div class="cell">
+                <input type="text" maxlength="1">
+            </div>
+            <!-- Row 6 -->
+            <div class="row">
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 7 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 8 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 9 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                    <span class="number">4</span>
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 10 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 11 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 12 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 13 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+            <!-- Row 14 -->
+            <div class="row">
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell">
+                    <input type="text" maxlength="1">
+                </div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+                <div class="cell inactive"></div>
+            </div>
+        </div>
+        <div class="clues">
+            <h2>Pistas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Dirección</th>
+                        <th>Pista</th>
+                        <th>Respuesta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Horizontal</td>
+                        <td>Clave utilizada generalmente para instrumentos graves</td>
+                        <td>
+                            <button onclick="showAnswer(1)">Mostrar</button>
+                            <div id="h1" class="h">FA</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Vertical</td>
+                        <td>La línea vertical que separa un compás de otro</td>
+                        <td>
+                            <button onclick="showAnswer(2)">Mostrar</button>
+                            <div id="h2" class="h">BARRA</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Horizontal</td>
+                        <td>Nota que se encuentra entre Mi y Sol</td>
+                        <td>
+                            <button onclick="showAnswer(3)">Mostrar</button>
+                            <div id="h3" class="h">FA</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Vertical</td>
+                        <td>Signo que eleva la nota medio tono</td>
+                        <td>
+                            <button onclick="showAnswer(4)">Mostrar</button>
+                            <div id="h4" class="h">SOSTENIDO</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Horizontal</td>
+                        <td>Sucesión ordenada de notas consecutivas</td>
+                        <td>
+                            <button onclick="showAnswer(5)">Mostrar</button>
+                            <div id="h5" class="h">ESCALA</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Vertical</td>
+                        <td>Símbolo que indica la ausencia de sonido</td>
+                        <td>
+                            <button onclick="showAnswer(6)">Mostrar</button>
+                            <div id="h6" class="h">SILENCIO</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Horizontal</td>
+                        <td>Signo que anula el efecto de un sostenido</td>
+                        <td>
+                            <button onclick="showAnswer(7)">Mostrar</button>
+                            <div id="h7" class="h">BECUADRO</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Vertical</td>
+                        <td>Distancia de altura que hay entre dos notas musicales</td>
+                        <td>
+                            <button onclick="showAnswer(8)">Mostrar</button>
+                            <div id="h8" class="h">INTERVALO</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Horizontal</td>
+                        <td>Signo que baja la nota medio tono</td>
+                        <td>
+                            <button onclick="showAnswer(9)">Mostrar</button>
+                            <div id="h9" class="h">BEMOL</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Vertical</td>
+                        <td>La distancia mínima entre dos notas</td>
+                        <td>
+                            <button onclick="showAnswer(10)">Mostrar</button>
+                            <div id="h10" class="h">SEMITONO</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Horizontal</td>
+                        <td>Clave que se ubica en la segunda línea del pentagrama</td>
+                        <td>
+                            <button onclick="showAnswer(11)">Mostrar</button>
+                            <div id="h11" class="h">SOL</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Vertical</td>
+                        <td>Figura musical que dura cuatro tiempos (4/4)</td>
+                        <td>
+                            <button onclick="showAnswer(12)">Mostrar</button>
+                            <div id="h12" class="h">REDONDA</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Horizontal</td>
+                        <td>Aparato utilizado para marcar el pulso y la velocidad</td>
+                        <td>
+                            <button onclick="showAnswer(13)">Mostrar</button>
+                            <div id="h13" class="h">METRONOMO</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>Vertical</td>
+                        <td>Figura musical que dura un tiempo (4/4)</td>
+                        <td>
+                            <button onclick="showAnswer(14)">Mostrar</button>
+                            <div id="h14" class="h">NEGRA</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Horizontal</td>
+                        <td>Conjunto de cinco líneas donde se escriben las notas</td>
+                        <td>
+                            <button onclick="showAnswer(15)">Mostrar</button>
+                            <div id="h15" class="h">PENTAGRAMA</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function showAnswer(num) {
+            document.getElementById('h' + num).style.display = 'inline';
+        }
+    </script>
+</body>
+</html>
